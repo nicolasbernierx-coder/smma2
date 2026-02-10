@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* On définit des nuances d'anthracite */
+  --bg-center: #161616; /* Centre légèrement plus lumineux */
+  --bg-edge: #050505;   /* Bords presque noirs */
+  --accent-blue: #4285F4;
+  --accent-purple: #9B51E0;
+  --accent-pink: #E91E63;
+}
+
+body {
+  /* Le fond est maintenant un vignettage global */
+  background: radial-gradient(ellipse at center, var(--bg-center) 0%, var(--bg-edge) 100%);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+::-webkit-scrollbar { display: none; }
+
+/* Dégradé texte */
+.text-gradient {
+  background: linear-gradient(to right, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grain de fond fixe sur TOUT le site */
+.bg-grain::before {
+  content: "";
+  position: fixed; /* Fixé pour couvrir tout le scroll */
+  inset: 0;
+  pointer-events: none;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(130%) brightness(80%); /* Ajusté pour le nouveau fond */
+  opacity: 0.04;
+  z-index: 9999; /* Tout au dessus pour texturer même les éléments */
+  mix-blend-mode: overlay;
+}
+
+/* Curseur */
+.cursor-typing {
+  display: inline-block;
+  width: 3px;
+  height: 0.8em;
+  margin-left: 4px;
+  translate: 0 4px;
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+  border-radius: 4px;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor-blink { animation: blink 1s step-end infinite; }
